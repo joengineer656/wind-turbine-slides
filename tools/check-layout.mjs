@@ -16,7 +16,7 @@ if (!browserPath) { console.error('No Chrome/Chromium/Brave/Edge found: set CHRO
 
 // runs inside the page; returns a list of problems on the current slide
 function inspect() {
-  const TEXT = '.meta > *, .head h1, .head .lead, .points li, .steps li, .hero, .fig, .card, .live-rpm, .live-read, .chart, .pic, .vid, .giant, .ask, .byline, .est-note, .hud, .callout, .kin-lists section, .kin-diagram, .kin-f, .kin-ratio, .uses, .type-pic, .cad-hint, .sw-tree, .balloon, .air'
+  const TEXT = '.meta > *, .head h1, .head .lead, .points li, .steps li, .hero, .fig, .card, .live-rpm, .live-read, .chart, .pic, .vid, .giant, .ask, .byline, .est-note, .hud, .callout, .kin-lists section, .kin-diagram, .kin-f, .kin-ratio, .kin-photo, .uses, .type-pic, .cad-hint, .sw-tree, .balloon, .air'
   const vw = innerWidth, vh = innerHeight
   const name = el => el.className && typeof el.className === 'string' ? `${el.tagName.toLowerCase()}.${el.className.split(' ')[0]}` : el.tagName.toLowerCase()
   const label = el => `${name(el)} "${(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}"`

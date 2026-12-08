@@ -28,6 +28,8 @@ export interface Step { h: string; t: string; part?: string }
 export interface Photo { key: 'front' | 'side' | 'inside'; caption: string }
 /** A stock photo of a turbine type, see STOCK in media.ts. */
 export type StockKey = 'steam' | 'water' | 'wind'
+/** An annotated picture of our own parts, see SKETCHES in media.ts. */
+export type SketchKey = 'gears'
 /** A rigid link of the mechanism (kinematics slide). */
 export interface Link { n: number; name: string; parts: string }
 /** A joint between two links: a pin (lower pair, 1 DOF) or a gear mesh (higher pair, 2 DOF). */
@@ -49,6 +51,8 @@ export interface Slide {
   joints?: Joint[]
   /** 'type' slides: the photo of the turbine type. */
   stock?: StockKey
+  /** 'kinematic' slides: a picture of the real gears shown beside the diagram. */
+  sketch?: SketchKey
   notes: string
   scene: SceneState
 }

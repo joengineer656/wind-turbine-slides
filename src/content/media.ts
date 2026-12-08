@@ -6,7 +6,8 @@ import walkthrough from '../assets/media/walkthrough.mp4?inline'
 import steam from '../assets/media/steam.jpg?inline'
 import water from '../assets/media/water.jpg?inline'
 import wind from '../assets/media/wind.jpg?inline'
-import type { Photo, StockKey } from './slides'
+import gears from '../assets/media/gears.jpg?inline'
+import type { Photo, SketchKey, StockKey } from './slides'
 
 /** Photo sources by key, with pixel size for layout. */
 export const PHOTOS: Record<Photo['key'], { src: string; w: number; h: number; alt: string }> = {
@@ -42,5 +43,14 @@ export const STOCK: Record<StockKey, Stock> = {
     caption: 'Offshore wind turbines at Thornton Bank, Belgium',
     credit: 'Hans Hillewaert, CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg',
+  },
+}
+
+/** Our own annotated CAD views. */
+export const SKETCHES: Record<SketchKey, { src: string; w: number; h: number; alt: string; caption: string }> = {
+  gears: {
+    src: gears, w: 611, h: 570,
+    alt: 'SolidWorks view of our gear train, marked by hand: the top gear is the driver, the large middle gear the coupler, the small pinion the follower; the gear shafts and the black stand are the frame, the red dots are the joints',
+    caption: 'Our gear train in SolidWorks: driver, coupler, follower and frame',
   },
 }

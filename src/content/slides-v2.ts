@@ -101,7 +101,7 @@ export const SLIDES_V2: Slide[] = [
     scene: { ...base, cam: { az: 36, el: 22, dist: 1.45 }, explode: 0.35, spin: 1.2, flow: true, balloons: true, orbit: false },
   },
   {
-    id: 'kinematics', kind: 'kinematic',
+    id: 'kinematics', kind: 'kinematic', sketch: 'gears',
     title: 'Kinematic diagram and gear ratio',
     lead: 'The drive as a mechanism: rigid links joined by pins and gear meshes. The driver turns the coupler, the coupler turns the follower.',
     links: [

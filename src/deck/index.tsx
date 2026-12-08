@@ -9,7 +9,7 @@ import { useDeck, type DeckState } from '../core/useDeck'
 import Scene, { PART_LIST } from '../scene/Scene'
 import type { Fact, Slide } from '../content/slides'
 import { EST_NOTE, N, RPM_RANGE, fmt, unbalanceResponse } from '../content/numbers'
-import { PHOTOS, STOCK, VIDEO } from '../content/media'
+import { PHOTOS, SKETCHES, STOCK, VIDEO } from '../content/media'
 import { DANGER_BAND, curvePath } from '../core/resonance'
 import type { DeckDef, Hero, Section } from './look'
 import KinematicDiagram from './KinematicDiagram'
@@ -420,6 +420,12 @@ function KinematicBody({ slide }: { slide: Slide }) {
             ))}
           </dl>
         </section>
+      )}
+      {slide.sketch && (
+        <figure className="kin-photo">
+          <img src={SKETCHES[slide.sketch].src} width={SKETCHES[slide.sketch].w} height={SKETCHES[slide.sketch].h} alt={SKETCHES[slide.sketch].alt} />
+          <figcaption>{SKETCHES[slide.sketch].caption}</figcaption>
+        </figure>
       )}
       <figure className="kin-diagram">
         <KinematicDiagram joints={joints} link={link} joint={joint} />
