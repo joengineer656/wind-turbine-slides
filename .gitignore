@@ -6,3 +6,6 @@ model
 *.STL
 *.SLDASM
 *.SLDPRT
+# built deck (npm run build)
+/turbine-slides.html
+/turbine-slides-v2.html

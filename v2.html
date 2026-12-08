@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turbines: steam, water and wind</title>
+    <style>
+      /* shown only if the deck never starts; React replaces #root as soon as it runs */
+      .not-started { font: 20px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 12vh auto; padding: 0 1.5rem; color: #111; background: #fff; opacity: 0; animation: show 0s 3s forwards; }
+      .not-started pre { white-space: pre-wrap; font-size: 15px; background: #f2f2f2; padding: 0.8rem; }
+      .not-started pre:empty { display: none; }
+      @keyframes show { to { opacity: 1; } }
+    </style>
+    <script>
+      // collect errors from startup so they can be read on screen
+      window.__bootErrors = []
+      const report = msg => {
+        window.__bootErrors.push(String(msg))
+        const el = document.getElementById('boot-errors')
+        if (el) el.textContent = window.__bootErrors.join('\n')
+      }
+      addEventListener('error', e => report(e.message || e))
+      addEventListener('unhandledrejection', e => report(e.reason && (e.reason.stack || e.reason.message) || e.reason))
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="not-started">
+        <p><b>The slides did not start.</b></p>
+        <p>If you opened <b>v2.html</b>, open <b>turbine-slides-v2.html</b> in the same folder instead. Otherwise, send a screenshot of this page.</p>
+        <pre id="boot-errors"></pre>
+      </div>
+    </div>
+    <script type="module" src="/src/main-v2.tsx"></script>
+  </body>
+</html>
